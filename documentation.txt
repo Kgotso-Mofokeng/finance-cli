@@ -126,3 +126,27 @@ Command Set(Stubbed):
 	help
 	exit
 
+PHASE 2 
+Maintain in-memory state
+Allow budget setup for a month
+Enforce basic financial rules
+
+Mental Model:
+App State 
+	month
+	income
+	savings
+	categories
+	category budgets
+
+
+PHASE 3
+state
+	month
+	income
+	savings
+	categories
+	budgets
+	expenses
+		list of expense records
+
