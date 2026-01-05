@@ -1,0 +1,128 @@
+GOAL OF THE CLI APPLICATION
+A command-line finance tracker that allows a user to:
+	1. Define monthly income
+	2. Define a savings goal
+	3. Define expense categories
+	4. Record expenses daily
+	5. View monthly summaries
+	
+
+DESIGN FLOW
+User Input (CLI)
+	|
+Command Parser
+	|
+Business Logic
+	|
+Data Storage (files)
+	|
+Reports/ Summaries
+
+Each layer has one job
+
+
+DATA MODELS
+1. Budget
+	Attributes:
+		- month
+		- income
+		- savings_target
+		- category_dict
+
+2. Expense
+	Attributes:
+		- date
+		- category
+		- amount
+		- description
+
+3. Category
+	Attributes:
+		- name
+		- type(fixed_costs, variable_costs, discretionary_costs)
+		
+
+COMMANDS (UI DESIGN)
+Core commands:
+	init
+	set-income <amount>
+	set-savings <amount>
+	add-category <name> <type>
+	set-budget <category> <amount>
+	add-expense <category> <amount> <description>
+	summary
+	report
+	exit
+
+Command behaviour:
+init:
+	- creates a new month
+	- initializes empty budget + expense list
+
+set-income:
+	- must be > 0
+	- stored once per month
+
+set-savings:
+	- cannot exceed income
+	- treated as a fixed cost
+
+add-expense:
+	- category must exist
+	- amount must be positive
+	- updates running total
+	- warn if category exceeds budget
+
+summary:
+for each category:
+	- Budgeted amount
+	- actual spent
+	- difference
+also show:
+	- total income
+	- savings planned vs actual
+	- remaining balance
+example output:
+	Month: 2026-01
+
+	Income:	R4 667
+	Savings:R1 667
+
+	Category	Budget	Actual	Diff
+	-------------------------------------
+	Electricity	400	380	+20
+	Food		1000	1150	-150
+	Takeaway	700	900	-200
+
+	Balance:	R0
+
+
+
+DATA STORAGE STRATEGY
+Use JSON or CSV
+data/
+|--- 2026-01-budget.json
+|--- 2026-01-expenses.json
+
+
+
+PHASE 1 ARCHITECTURE
+3 responsibilities:
+main loop -> parse command -> dispatch handler
+
+
+FIle Structure:
+finance_cli/
+	app.py
+
+Command Set(Stubbed):
+	init
+	set-income
+	set-savings
+	add-category
+	set-budget
+	add-expense
+	summary
+	help
+	exit
+
