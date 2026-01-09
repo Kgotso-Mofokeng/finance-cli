@@ -150,3 +150,45 @@ state
 	expenses
 		list of expense records
 
+
+PHASE 4 PERSISTANCE
+One JSON file per month:
+data/
+-2026-01.json
+
+Entire state is persisted
+
+Persistence Operations:
+	save:
+	- Explicit command
+	- Writes current state to disk
+	- Overwrites existing file for that month
+
+	load <YYYY-MM>:
+	-loads a month into memory
+	-replaces current state
+	-validates structure
+
+	autosave on exit:
+	-safety net only
+	-never silent mid-session
+
+File Layout & Naming Rules:
+project/
+-app.py
+-data/
+--2026-01.json
+--2026-02.json
+
+folder must exist(or be created)
+filename must equal month
+
+Validation on Load:
+on load check:
+-File exists
+-JSON parses
+-Required keys exist
+-Types are correct
+-Invariants still hold
+If any fail refuse to load
+

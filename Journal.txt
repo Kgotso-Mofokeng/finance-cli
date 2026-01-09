@@ -1,0 +1,14 @@
+2026/01/08
+summary comand - Error: unsupported format string passed to NoneType.__format__ ,
+This occurs when set-savings is None, otherwise a summary table is displayed.
+
+
+add- category food 1000 was added but it does not show on the summary command.
+Use the set-budget command to dispaly data on the summary table.
+
+summary displays "overspent msg" even when we did not exceed the budget
+but the "overspent msg" disappers when we do exceed the budget
+
+You must add-category before you can set-budget for it.
+
+Make a command to remove a category
